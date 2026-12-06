@@ -49,18 +49,25 @@ def word_errors(reference, hypothesis):
 
 def diarization_errors(reference, hypothesis, duration):
     """Exact interval DER, overlap included, no collar; labels mapped per clip."""
-    def validate(items):
+    def validate(items, *, clip_to_audio=False):
         turns = []
         for item in items:
             start, end = float(item["start"]), float(item["end"])
-            if not (0 <= start < min(end, duration) and end <= duration + 0.001):
+            if not (math.isfinite(start) and math.isfinite(end) and start < end):
+                raise ValueError(f"invalid speaker interval: {start:g}–{end:g}s")
+            if clip_to_audio:
+                # A diarizer can emit turns extending into model padding at EOF.
+                start, end = max(0., start), min(duration, end)
+                if start >= end:
+                    continue
+            elif not (0 <= start < min(end, duration) and end <= duration + 0.001):
                 raise ValueError(f"invalid speaker interval: {start:g}–{end:g}s")
             if item["speaker"] is None or str(item["speaker"]) == "":
                 raise ValueError("speaker label must be nonempty")
             turns.append((start, min(end, duration), str(item["speaker"])))
         return turns
 
-    ref, hyp = validate(reference), validate(hypothesis)
+    ref, hyp = validate(reference), validate(hypothesis, clip_to_audio=True)
     rlabels = sorted({s for _, _, s in ref})
     hlabels = sorted({s for _, _, s in hyp})
     if min(len(rlabels), len(hlabels)) > 12:
