@@ -47,6 +47,20 @@ def test_der_counts_label_swaps_and_supports_more_hypothesis_labels():
     assert result["false_alarm_seconds"] == 1
 
 
+def test_der_limits_hypothesis_to_audio_duration():
+    reference = [t(29.222, 30, "a")]
+    hypothesis = [t(29.222, 30.08, 0), t(30.09, 30.2, 1)]
+    counts = diarization_errors(reference, hypothesis, 30)
+    assert counts["missed_seconds"] == 0
+    assert counts["false_alarm_seconds"] == 0
+    assert counts["confusion_seconds"] == 0
+
+
+def test_der_rejects_reference_extending_beyond_audio():
+    with pytest.raises(ValueError, match="invalid speaker interval"):
+        diarization_errors([t(29.222, 30.08, "a")], [], 30)
+
+
 def test_der_rejects_reversed_turn():
     with pytest.raises(ValueError, match="invalid speaker interval"):
         diarization_errors([t(2, 1, "a")], [], 4)
