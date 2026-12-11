@@ -1,6 +1,6 @@
 ## [Unreleased]
 
-## [0.10.0] - 2026-10-25
+## [0.10.0] - 2026-12-11
 
 MyScribe can now be driven by other programs: a JSON API, a `myscribe`
 command and an MCP server for AI agents. Started at login it runs in the
@@ -14,6 +14,11 @@ cannot open a library this one has used.
 
 ### Added
 
+- **A launch icon for a clone.** `python -m scribe.desktop install` puts a MyScribe
+  icon on the desktop and in the menu (Windows, macOS and Linux). Clicking it
+  opens MyScribe in the browser, starting it first when it is not running, so
+  there is no address or port to remember. Releases already ship their own
+  icon (TASK-129).
 - **A tray icon while MyScribe runs in the background.** Started at login,
   MyScribe now shows an icon in the tray (the notification area on Windows,
   the menu bar on macOS) with **Open MyScribe** and **Stop MyScribe**. Stop
