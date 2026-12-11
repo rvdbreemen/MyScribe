@@ -191,6 +191,36 @@ What a clone uses, per platform:
 | ffmpeg | fetched, or `winget install Gyan.FFmpeg` | fetched, or `apt install ffmpeg` | `brew install ffmpeg` |
 | Optional | `yt-dlp` for links, `node` for the recorder tests | same | same |
 
+### A desktop icon for a clone
+
+A release brings its own icon. A clone gets one with a command, so nobody has
+to remember `http://127.0.0.1:4242/` or how to start the app:
+
+```
+.venv/Scripts/python -m scribe.desktop install     # Windows
+.venv/bin/python -m scribe.desktop install         # Linux and macOS
+```
+
+Add `--port 4299` for a clone that runs on another port; the port is baked
+into the icon. Clicking it asks `/health`: a running MyScribe only gets the
+browser, otherwise the app is started first (detached, no console) and the
+browser opens when it answers. If the app does not come up within 90 s, a
+dialog says so; the start's output is in `logs/desktop-start.log` in the data
+directory.
+
+| | Where the icon lands |
+| --- | --- |
+| Windows | `MyScribe.lnk` on the desktop and in the Start menu |
+| Linux | `~/.local/share/applications/myscribe.desktop` and, when `~/Desktop` exists, a copy there |
+| macOS | `~/Applications/MyScribe.app` |
+
+`python -m scribe.desktop remove` deletes exactly these. The icon names this
+checkout's python by absolute path: move the checkout and install again.
+The Windows icon has been clicked for real, and on Linux the `Exec` line has
+been run for real (Ubuntu in WSL, which has no desktop and no browser). The
+macOS bundle is built from Apple's bundle format and checked on what it
+writes only. GNOME and Finder may ask you to allow or trust an icon once.
+
 ## Stopping MyScribe
 
 Started at login, MyScribe runs without a window, with an icon in the tray

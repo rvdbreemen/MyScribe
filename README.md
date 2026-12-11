@@ -100,6 +100,10 @@ with its transcript, speakers and the AI panel beside it.
   has to be ended because it did not stop within a minute, that job is marked
   interrupted and Retry starts it over.
   [Stopping MyScribe](docs/installation.md#stopping-myscribe).
+- **A launch icon, from a clone.** Releases bring their own. For a clone,
+  `python -m scribe.desktop install` puts one on the desktop and in the menu:
+  it opens MyScribe, starting it first when it is not running.
+  [A desktop icon for a clone](docs/installation.md#a-desktop-icon-for-a-clone).
 - **Is this computer set up right?** Run the doctor: every line that fails
   names the command that fixes it. [Troubleshooting](docs/troubleshooting.md).
 
